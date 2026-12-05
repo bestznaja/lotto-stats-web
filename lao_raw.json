@@ -1,0 +1,44 @@
+﻿[
+    {
+        "draw_index":  1,
+        "num4":  "0354",
+        "last3":  "354",
+        "front3":  "035",
+        "last2":  "54"
+    },
+    {
+        "draw_index":  2,
+        "num4":  "2972",
+        "last3":  "972",
+        "front3":  "297",
+        "last2":  "72"
+    },
+    {
+        "draw_index":  3,
+        "num4":  "1737",
+        "last3":  "737",
+        "front3":  "173",
+        "last2":  "37"
+    },
+    {
+        "draw_index":  4,
+        "num4":  "0705",
+        "last3":  "705",
+        "front3":  "070",
+        "last2":  "05"
+    },
+    {
+        "draw_index":  5,
+        "num4":  "4103",
+        "last3":  "103",
+        "front3":  "410",
+        "last2":  "03"
+    },
+    {
+        "draw_index":  6,
+        "num4":  "7823",
+        "last3":  "823",
+        "front3":  "782",
+        "last2":  "23"
+    }
+]

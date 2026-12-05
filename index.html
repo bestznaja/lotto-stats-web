@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สถิติหวยไทย & หวยลาว | วิเคราะห์เลขเด็ดจากข้อมูลย้อนหลัง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #1e293b;
+      --gold: #f59e0b;
+      --gold-light: #fcd34d;
+      --cyan: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding: 28px 20px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(56,189,248,0.08));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .meta-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.12);
+      color: var(--cyan);
+      font-size: 0.85rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; }
+    .pred-group { margin-bottom: 18px; }
+    .pred-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .balls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ball {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+    }
+    .ball.lao {
+      border-color: var(--cyan);
+      color: #7dd3fc;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .num-mono { font-family: monospace; font-size: 1rem; letter-spacing: 1px; }
+    .disclaimer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 28px;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 สถิติหวยไทย & หวยลาวพัฒนา</h1>
+      <p>วิเคราะห์ความถี่และแนวโน้มเลขที่น่าสนใจในงวดถัดไป จากข้อมูลผลรางวัลย้อนหลังจริง</p>
+      <div class="meta-badge" id="meta-info">กำลังโหลดข้อมูล...</div>
+    </header>
+
+    <div class="grid">
+      <!-- Thai Lottery -->
+      <section class="card">
+        <h2>🇹🇭 หวยไทย (สลากกินแบ่งรัฐบาล)</h2>
+        <div class="sub" id="thai-sub">กำลังโหลด...</div>
+
+        <div class="pred-group">
+          <div class="pred-label">เลขหน้า 3 ตัว (แนะนำ 3 เลข)</div>
+          <div class="balls" id="thai-front3"></div>
+        </div>
+        <div class="pred-group">
+          <div class="pred-label">เลขท้าย 3 ตัว (แนะนำ 3 เลข)</div>
+          <div class="balls" id="thai-back3"></div>
+        </div>
+        <div class="pred-group">
+          <div class="pred-label">เลขท้าย 2 ตัว (แนะนำ 3 เลข)</div>
+          <div class="balls" id="thai-back2"></div>
+        </div>
+      </section>
+
+      <!-- Lao Lottery -->
+      <section class="card">
+        <h2>🇱🇦 หวยลาวพัฒนา</h2>
+        <div class="sub" id="lao-sub">กำลังโหลด...</div>
+
+        <div class="pred-group">
+          <div class="pred-label">เลขหน้า 3 ตัว (แนะนำ 3 เลข)</div>
+          <div class="balls" id="lao-front3"></div>
+        </div>
+        <div class="pred-group">
+          <div class="pred-label">เลขท้าย 3 ตัว (แนะนำ 3 เลข)</div>
+          <div class="balls" id="lao-back3"></div>
+        </div>
+        <div class="pred-group">
+          <div class="pred-label">เลขท้าย 2 ตัว (แนะนำ 3 เลข)</div>
+          <div class="balls" id="lao-back2"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>🗓️ ผลหวยไทยย้อนหลังล่าสุด</h2>
+        <table>
+          <thead>
+            <tr><th>งวดวันที่</th><th>รางวัลที่ 1</th><th>หน้า 3 ตัว</th><th>ท้าย 3 ตัว</th><th>ท้าย 2 ตัว</th></tr>
+          </thead>
+          <tbody id="thai-table"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>🗓️ ผลหวยลาวย้อนหลังล่าสุด</h2>
+        <table>
+          <thead>
+            <tr><th>งวดที่</th><th>เลข 4 ตัว</th><th>หน้า 3 ตัว</th><th>ท้าย 3 ตัว</th><th>ท้าย 2 ตัว</th></tr>
+          </thead>
+          <tbody id="lao-table"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="disclaimer">
+      * ข้อมูลนี้เป็นการคำนวณเชิงสถิติจากผลรางวัลย้อนหลังเพื่อประกอบการวิเคราะห์เท่านั้น ไม่สามารถรับประกันผลรางวัลในอนาคตได้
+    </div>
+  </div>
+
+  <script>
+    function renderBalls(id, list, isLao = false) {
+      const el = document.getElementById(id);
+      el.innerHTML = (list || []).map(n => `<span class="ball ${isLao ? 'lao' : ''}">${n}</span>`).join('');
+    }
+
+    fetch('data.json')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('meta-info').textContent = `อัปเดตล่าสุด: ${data.generated_at}`;
+
+        // Thai
+        document.getElementById('thai-sub').textContent =
+          `วิเคราะห์จากข้อมูลย้อนหลัง ${data.thai.total_draws} งวด (${data.thai.date_range})`;
+        renderBalls('thai-front3', data.thai.predictions.front3);
+        renderBalls('thai-back3', data.thai.predictions.back3);
+        renderBalls('thai-back2', data.thai.predictions.back2);
+
+        document.getElementById('thai-table').innerHTML = data.thai.recent.map(d => `
+          <tr>
+            <td>${d.date}</td>
+            <td class="num-mono">${d.first}</td>
+            <td class="num-mono">${(d.last3f || []).join(', ')}</td>
+            <td class="num-mono">${(d.last3b || []).join(', ')}</td>
+            <td class="num-mono">${d.last2}</td>
+          </tr>
+        `).join('');
+
+        // Lao
+        document.getElementById('lao-sub').textContent =
+          `วิเคราะห์จากข้อมูลย้อนหลัง ${data.lao.total_draws} งวดล่าสุด`;
+        renderBalls('lao-front3', data.lao.predictions.front3, true);
+        renderBalls('lao-back3', data.lao.predictions.back3, true);
+        renderBalls('lao-back2', data.lao.predictions.back2, true);
+
+        document.getElementById('lao-table').innerHTML = data.lao.recent.map(d => `
+          <tr>
+            <td>#${d.draw_index}</td>
+            <td class="num-mono">${d.num4}</td>
+            <td class="num-mono">${d.front3}</td>
+            <td class="num-mono">${d.last3}</td>
+            <td class="num-mono">${d.last2}</td>
+          </tr>
+        `).join('');
+      })
+      .catch(err => {
+        document.getElementById('meta-info').textContent = 'ไม่สามารถโหลด data.json ได้';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
