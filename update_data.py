@@ -192,7 +192,7 @@ def main():
                 merged.append(old)
         for idx, item in enumerate(merged, 1):
             item["draw_index"] = idx
-        lao_raw = merged[:60]
+        lao_raw = merged
         with open("lao_raw.json", "w", encoding="utf-8") as f:
             json.dump(lao_raw, f, ensure_ascii=False, indent=2)
 
