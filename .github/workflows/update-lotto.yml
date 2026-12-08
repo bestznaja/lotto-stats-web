@@ -1,0 +1,32 @@
+name: Daily Lotto Update
+
+on:
+  schedule:
+    # Run every day at 14:00 UTC (21:00 ICT)
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest Thai & Lao lottery results
+        run: python3 update_data.py
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json thai_raw.json lao_raw.json
+          git diff --staged --quiet || (git commit -m "Auto-update daily lotto results" && git push)
