@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>สถิติหวยไทย & หวยลาว | วิเคราะห์เลขเด็ดจากข้อมูลย้อนหลัง</title>
+  <title>สถิติหวยไทย &amp; หวยลาว | แยกหมวดหมู่ครบทุกงวด</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet" />
@@ -11,10 +11,14 @@
     :root {
       --bg: #0b0f19;
       --card: #131a2a;
+      --card-alt: #172033;
       --border: #1e293b;
       --gold: #f59e0b;
       --gold-light: #fcd34d;
       --cyan: #38bdf8;
+      --cyan-light: #7dd3fc;
+      --rose: #fb7185;
+      --emerald: #34d399;
       --text: #f1f5f9;
       --muted: #94a3b8;
     }
@@ -24,90 +28,209 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 24px 16px 60px;
+      padding: 20px 16px 60px;
     }
-    .container { max-width: 1080px; margin: 0 auto; }
-    header {
-      text-align: center;
-      margin-bottom: 36px;
-      padding: 28px 20px;
-      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(56,189,248,0.08));
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Top Nav */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 14px 20px;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
     }
-    header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-    header p { color: var(--muted); font-size: 0.95rem; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); }
     .meta-badge {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 4px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: rgba(56,189,248,0.12);
       color: var(--cyan);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--cyan); color: var(--text); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(56,189,248,0.15));
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* Separate Section Headers */
+    .section-block { margin-bottom: 42px; }
+    .section-block.hidden { display: none; }
+
+    .section-header {
+      padding: 24px 24px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-header.thai {
+      background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(245,158,11,0.03));
+      border-color: rgba(245,158,11,0.35);
+    }
+    .section-header.lao {
+      background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(56,189,248,0.03));
+      border-color: rgba(56,189,248,0.35);
+    }
+    .section-header.famous {
+      background: linear-gradient(135deg, rgba(251,113,133,0.16), rgba(245,158,11,0.05));
+      border-color: rgba(251,113,133,0.35);
+    }
+    .section-header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 4px; }
+    .section-header.thai h1 { color: var(--gold-light); }
+    .section-header.lao h1 { color: var(--cyan-light); }
+    .section-header.famous h1 { color: #fda4af; }
+    .section-header p { color: var(--muted); font-size: 0.9rem; }
+    .schedule-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(15,23,42,0.7);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-      margin-bottom: 32px;
+      gap: 20px;
+      margin-bottom: 24px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 22px;
     }
     .card h2 {
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       margin-bottom: 6px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .card .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; }
-    .pred-group { margin-bottom: 18px; }
-    .pred-label {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
+    .card .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+
+    .pred-group { margin-bottom: 16px; }
+    .pred-label { font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
     .balls { display: flex; gap: 10px; flex-wrap: wrap; }
     .ball {
       background: linear-gradient(145deg, #1e293b, #0f172a);
       border: 1px solid var(--gold);
       color: var(--gold-light);
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      padding: 10px 18px;
+      padding: 8px 16px;
       border-radius: 12px;
       letter-spacing: 2px;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
     }
     .ball.lao {
       border-color: var(--cyan);
-      color: #7dd3fc;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+      color: var(--cyan-light);
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
+    }
+    .ball.hot {
+      border-color: var(--rose);
+      color: #fda4af;
+      box-shadow: 0 4px 12px rgba(251, 113, 133, 0.12);
+    }
+
+    /* Controls & Table */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .search-input, .year-select {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .table-wrap {
+      max-height: 460px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.9rem;
-      margin-top: 12px;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--card-alt);
+      color: var(--muted);
+      font-weight: 600;
+      z-index: 1;
     }
     th, td {
       text-align: left;
-      padding: 10px 8px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
     }
-    th { color: var(--muted); font-weight: 600; }
+    tbody tr:hover { background: rgba(255,255,255,0.02); }
     .num-mono { font-family: monospace; font-size: 1rem; letter-spacing: 1px; }
+
+    /* Famous sources cards */
+    .source-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(52,211,153,0.14);
+      color: var(--emerald);
+      margin-left: auto;
+    }
+    .source-desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
+    .source-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--cyan);
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+    .source-link:hover { text-decoration: underline; }
+
     .disclaimer {
       text-align: center;
       color: var(--muted);
@@ -120,115 +243,263 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>📊 สถิติหวยไทย & หวยลาวพัฒนา</h1>
-      <p>วิเคราะห์ความถี่และแนวโน้มเลขที่น่าสนใจในงวดถัดไป จากข้อมูลผลรางวัลย้อนหลังจริง</p>
+    <div class="top-bar">
+      <div class="brand">📊 ระบบสถิติหวยไทย &amp; หวยลาว (แยกหมวดหมู่ครบทุกงวด)</div>
       <div class="meta-badge" id="meta-info">กำลังโหลดข้อมูล...</div>
-    </header>
-
-    <div class="grid">
-      <!-- Thai Lottery -->
-      <section class="card">
-        <h2>🇹🇭 หวยไทย (สลากกินแบ่งรัฐบาล)</h2>
-        <div class="sub" id="thai-sub">กำลังโหลด...</div>
-
-        <div class="pred-group">
-          <div class="pred-label">เลขหน้า 3 ตัว (แนะนำ 3 เลข)</div>
-          <div class="balls" id="thai-front3"></div>
-        </div>
-        <div class="pred-group">
-          <div class="pred-label">เลขท้าย 3 ตัว (แนะนำ 3 เลข)</div>
-          <div class="balls" id="thai-back3"></div>
-        </div>
-        <div class="pred-group">
-          <div class="pred-label">เลขท้าย 2 ตัว (แนะนำ 3 เลข)</div>
-          <div class="balls" id="thai-back2"></div>
-        </div>
-      </section>
-
-      <!-- Lao Lottery -->
-      <section class="card">
-        <h2>🇱🇦 หวยลาวพัฒนา</h2>
-        <div class="sub" id="lao-sub">กำลังโหลด...</div>
-
-        <div class="pred-group">
-          <div class="pred-label">เลขหน้า 3 ตัว (แนะนำ 3 เลข)</div>
-          <div class="balls" id="lao-front3"></div>
-        </div>
-        <div class="pred-group">
-          <div class="pred-label">เลขท้าย 3 ตัว (แนะนำ 3 เลข)</div>
-          <div class="balls" id="lao-back3"></div>
-        </div>
-        <div class="pred-group">
-          <div class="pred-label">เลขท้าย 2 ตัว (แนะนำ 3 เลข)</div>
-          <div class="balls" id="lao-back2"></div>
-        </div>
-      </section>
     </div>
 
-    <div class="grid">
-      <section class="card">
-        <h2>🗓️ ผลหวยไทยย้อนหลังล่าสุด</h2>
-        <table>
-          <thead>
-            <tr><th>งวดวันที่</th><th>รางวัลที่ 1</th><th>หน้า 3 ตัว</th><th>ท้าย 3 ตัว</th><th>ท้าย 2 ตัว</th></tr>
-          </thead>
-          <tbody id="thai-table"></tbody>
-        </table>
-      </section>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('all', this)">ทั้งหมด</button>
+      <button class="tab-btn" onclick="switchTab('thai', this)">🇹🇭 หวยไทย (ทุกงวด)</button>
+      <button class="tab-btn" onclick="switchTab('lao', this)">🇱🇦 หวยลาว (ทุกงวด)</button>
+      <button class="tab-btn" onclick="switchTab('famous', this)">🔥 เลขดังสำนักยอดนิยม</button>
+    </div>
 
-      <section class="card">
-        <h2>🗓️ ผลหวยลาวย้อนหลังล่าสุด</h2>
-        <table>
-          <thead>
-            <tr><th>งวดที่</th><th>เลข 4 ตัว</th><th>หน้า 3 ตัว</th><th>ท้าย 3 ตัว</th><th>ท้าย 2 ตัว</th></tr>
-          </thead>
-          <tbody id="lao-table"></tbody>
-        </table>
-      </section>
+    <!-- ==================== THAI SECTION ==================== -->
+    <div id="sec-thai" class="section-block">
+      <div class="section-header thai">
+        <div>
+          <h1>🇹🇭 หวยไทย (สลากกินแบ่งรัฐบาล)</h1>
+          <p id="thai-sub">กำลังโหลดข้อมูล...</p>
+        </div>
+        <div class="schedule-pill">🗓️ ออกรางวัลทุกวันที่ 1 และ 16 ของเดือน</div>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>🎯 เลขสถิติแนะนำ (หวยไทย)</h2>
+          <div class="sub">คำนวณจากความถี่ย้อนหลังทั้งหมด</div>
+          <div class="pred-group">
+            <div class="pred-label">เลขหน้า 3 ตัว</div>
+            <div class="balls" id="thai-front3"></div>
+          </div>
+          <div class="pred-group">
+            <div class="pred-label">เลขท้าย 3 ตัว</div>
+            <div class="balls" id="thai-back3"></div>
+          </div>
+          <div class="pred-group">
+            <div class="pred-label">เลขท้าย 2 ตัว</div>
+            <div class="balls" id="thai-back2"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>📋 ผลหวยไทยทุกวันหวยออก (<span id="thai-count">0</span> งวด)</h2>
+          <div class="table-controls">
+            <input type="text" id="thai-search" class="search-input" placeholder="ค้นหาวันที่ หรือ เลข..." oninput="renderThaiTable()" />
+            <select id="thai-year" class="year-select" onchange="renderThaiTable()">
+              <option value="all">ทุกปี</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>งวดวันที่</th><th>รางวัลที่ 1</th><th>หน้า 3 ตัว</th><th>ท้าย 3 ตัว</th><th>ท้าย 2 ตัว</th></tr>
+              </thead>
+              <tbody id="thai-table"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== LAO SECTION ==================== -->
+    <div id="sec-lao" class="section-block">
+      <div class="section-header lao">
+        <div>
+          <h1>🇱🇦 หวยลาวพัฒนา (สลากพัฒนา)</h1>
+          <p id="lao-sub">กำลังโหลดข้อมูล...</p>
+        </div>
+        <div class="schedule-pill">🗓️ ออกรางวัลทุกวัน จันทร์ / พุธ / ศุกร์</div>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>🎯 เลขสถิติแนะนำ (หวยลาว)</h2>
+          <div class="sub">คำนวณจากความถี่ผลรางวัลล่าสุด</div>
+          <div class="pred-group">
+            <div class="pred-label">เลขหน้า 3 ตัว</div>
+            <div class="balls" id="lao-front3"></div>
+          </div>
+          <div class="pred-group">
+            <div class="pred-label">เลขท้าย 3 ตัว</div>
+            <div class="balls" id="lao-back3"></div>
+          </div>
+          <div class="pred-group">
+            <div class="pred-label">เลขท้าย 2 ตัว</div>
+            <div class="balls" id="lao-back2"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>📋 ผลหวยลาวทุกงวดที่บันทึก (<span id="lao-count">0</span> งวด)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>งวดที่</th><th>เลข 4 ตัว</th><th>หน้า 3 ตัว</th><th>ท้าย 3 ตัว</th><th>ท้าย 2 ตัว</th></tr>
+              </thead>
+              <tbody id="lao-table"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== FAMOUS SOURCES SECTION ==================== -->
+    <div id="sec-famous" class="section-block">
+      <div class="section-header famous">
+        <div>
+          <h1>🔥 เลขดังจากสำนัก &amp; เว็บที่ถูกบ่อย (เสริมแนวทาง)</h1>
+          <p>รวบรวมแนวทางจากสำนักพิมพ์และตารางสถิติยอดนิยมที่คอหวยติดตามมากที่สุด</p>
+        </div>
+        <div class="schedule-pill">✨ อ้างอิงสำนักดังไทย &amp; ลาว</div>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>📰 หวยไทยรัฐ &amp; เดลินิวส์ <span class="source-tag">ตาราง 9 ช่อง</span></h2>
+          <p class="source-desc">
+            จุดเด่นคือตารางเลขเด่น 9 ช่อง นิยมนำตัวเลขมาเทียบ "เลขชน" ระหว่างไทยรัฐและเดลินิวส์เพื่อจับคู่ 2 ตัวและ 3 ตัว
+          </p>
+          <div class="pred-group">
+            <div class="pred-label">เลขเด่นชนตาราง (ตัวอย่างแนวทาง)</div>
+            <div class="balls">
+              <span class="ball hot">2</span>
+              <span class="ball hot">5</span>
+              <span class="ball hot">7</span>
+              <span class="ball hot">8</span>
+            </div>
+          </div>
+          <a class="source-link" href="https://www.thairath.co.th/lottery" target="_blank" rel="noopener">ดูตารางไทยรัฐล่าสุด →</a>
+        </section>
+
+        <section class="card">
+          <h2>🌸 หวยแม่จำเนียร (ใบชมพู) <span class="source-tag">10 อันดับขายดี</span></h2>
+          <p class="source-desc">
+            รวม 10 อันดับเลขขายดีประจำงวดจากแผงลอตเตอรี่ ทั้งเลขมงคล เลขกระแสข่าว และเลขดังจากเกจิอาจารย์
+          </p>
+          <div class="pred-group">
+            <div class="pred-label">เลขเด่นกระแสยอดนิยม</div>
+            <div class="balls">
+              <span class="ball hot">83</span>
+              <span class="ball hot">06</span>
+              <span class="ball hot">85</span>
+              <span class="ball hot">24</span>
+            </div>
+          </div>
+          <a class="source-link" href="https://lottery.kapook.com/" target="_blank" rel="noopener">เช็กเลขดังกระปุก / แม่จำเนียร →</a>
+        </section>
+
+        <section class="card">
+          <h2>🧭 มหาทักษา &amp; หวยลาวเซียนดัง <span class="source-tag">สถิติเดินดี</span></h2>
+          <p class="source-desc">
+            ใช้หลักทักษาไทยคัดเลขเด่นประจำวัน (หวยไทย) ควบคู่กับสถิติเลขออกบ่อยวันจันทร์-พุธ-ศุกร์ และตำราเลขนามสัตว์ (หวยลาว)
+          </p>
+          <div class="pred-group">
+            <div class="pred-label">ชุดเลขเด่นเสริมลาว-ไทย</div>
+            <div class="balls">
+              <span class="ball hot">354</span>
+              <span class="ball hot">54</span>
+              <span class="ball hot">375</span>
+              <span class="ball hot">75</span>
+            </div>
+          </div>
+          <a class="source-link" href="https://www.sanook.com/news/lotto/" target="_blank" rel="noopener">ตรวจผลและแนวทางเพิ่มเติม →</a>
+        </section>
+      </div>
     </div>
 
     <div class="disclaimer">
-      * ข้อมูลนี้เป็นการคำนวณเชิงสถิติจากผลรางวัลย้อนหลังเพื่อประกอบการวิเคราะห์เท่านั้น ไม่สามารถรับประกันผลรางวัลในอนาคตได้
+      * ข้อมูลนี้เป็นการคำนวณเชิงสถิติจากผลรางวัลย้อนหลังและแนวทางสำนักดังเพื่อประกอบการวิเคราะห์เท่านั้น โปรดใช้วิจารณญาณ
     </div>
   </div>
 
   <script>
+    let allThaiDraws = [];
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const sections = {
+        thai: document.getElementById('sec-thai'),
+        lao: document.getElementById('sec-lao'),
+        famous: document.getElementById('sec-famous')
+      };
+
+      Object.keys(sections).forEach(k => {
+        if (tab === 'all' || tab === k) {
+          sections[k].classList.remove('hidden');
+        } else {
+          sections[k].classList.add('hidden');
+        }
+      });
+    }
+
     function renderBalls(id, list, isLao = false) {
       const el = document.getElementById(id);
       el.innerHTML = (list || []).map(n => `<span class="ball ${isLao ? 'lao' : ''}">${n}</span>`).join('');
     }
 
-    fetch('data.json')
-      .then(r => r.json())
-      .then(data => {
+    function renderThaiTable() {
+      const q = (document.getElementById('thai-search').value || '').trim();
+      const yr = document.getElementById('thai-year').value;
+
+      const filtered = allThaiDraws.filter(d => {
+        if (yr !== 'all' && !d.date.startsWith(yr)) return false;
+        if (!q) return true;
+        const text = `${d.date} ${d.first} ${(d.last3f || []).join(' ')} ${(d.last3b || []).join(' ')} ${d.last2}`;
+        return text.includes(q);
+      });
+
+      document.getElementById('thai-count').textContent = filtered.length;
+      document.getElementById('thai-table').innerHTML = filtered.map(d => `
+        <tr>
+          <td>${d.date}</td>
+          <td class="num-mono">${d.first}</td>
+          <td class="num-mono">${(d.last3f || []).join(', ')}</td>
+          <td class="num-mono">${(d.last3b || []).join(', ')}</td>
+          <td class="num-mono">${d.last2}</td>
+        </tr>
+      `).join('');
+    }
+
+    Promise.all([
+      fetch('data.json').then(r => r.json()),
+      fetch('thai_raw.json').then(r => r.json()),
+      fetch('lao_raw.json').then(r => r.json())
+    ])
+      .then(([data, thaiRaw, laoRaw]) => {
         document.getElementById('meta-info').textContent = `อัปเดตล่าสุด: ${data.generated_at}`;
 
         // Thai
+        allThaiDraws = Array.isArray(thaiRaw) && thaiRaw.length ? thaiRaw : data.thai.recent;
         document.getElementById('thai-sub').textContent =
           `วิเคราะห์จากข้อมูลย้อนหลัง ${data.thai.total_draws} งวด (${data.thai.date_range})`;
         renderBalls('thai-front3', data.thai.predictions.front3);
         renderBalls('thai-back3', data.thai.predictions.back3);
         renderBalls('thai-back2', data.thai.predictions.back2);
 
-        document.getElementById('thai-table').innerHTML = data.thai.recent.map(d => `
-          <tr>
-            <td>${d.date}</td>
-            <td class="num-mono">${d.first}</td>
-            <td class="num-mono">${(d.last3f || []).join(', ')}</td>
-            <td class="num-mono">${(d.last3b || []).join(', ')}</td>
-            <td class="num-mono">${d.last2}</td>
-          </tr>
-        `).join('');
+        const years = [...new Set(allThaiDraws.map(d => d.date.slice(0, 4)))].sort().reverse();
+        const yearSel = document.getElementById('thai-year');
+        years.forEach(y => {
+          const opt = document.createElement('option');
+          opt.value = y;
+          opt.textContent = `ปี ${y}`;
+          yearSel.appendChild(opt);
+        });
+        renderThaiTable();
 
         // Lao
+        const allLao = Array.isArray(laoRaw) && laoRaw.length ? laoRaw : data.lao.recent;
         document.getElementById('lao-sub').textContent =
           `วิเคราะห์จากข้อมูลย้อนหลัง ${data.lao.total_draws} งวดล่าสุด`;
         renderBalls('lao-front3', data.lao.predictions.front3, true);
         renderBalls('lao-back3', data.lao.predictions.back3, true);
         renderBalls('lao-back2', data.lao.predictions.back2, true);
 
-        document.getElementById('lao-table').innerHTML = data.lao.recent.map(d => `
+        document.getElementById('lao-count').textContent = allLao.length;
+        document.getElementById('lao-table').innerHTML = allLao.map(d => `
           <tr>
             <td>#${d.draw_index}</td>
             <td class="num-mono">${d.num4}</td>
@@ -239,7 +510,7 @@
         `).join('');
       })
       .catch(err => {
-        document.getElementById('meta-info').textContent = 'ไม่สามารถโหลด data.json ได้';
+        document.getElementById('meta-info').textContent = 'ไม่สามารถโหลดข้อมูลได้';
         console.error(err);
       });
   </script>
