@@ -351,17 +351,13 @@
       <div class="grid">
         <section class="card">
           <h2>🎯 เลขสถิติแนะนำ (หวยลาว)</h2>
-          <div class="sub">คำนวณจากความถี่ผลรางวัลล่าสุด</div>
+          <div class="sub">คำนวณใหม่ทุกครั้งหลังหวยออก (คัดเฉพาะ 3 ตัวท้าย และ 2 ตัวท้าย 3 ชุด)</div>
           <div class="pred-group">
-            <div class="pred-label">เลขหน้า 3 ตัว</div>
-            <div class="balls" id="lao-front3"></div>
-          </div>
-          <div class="pred-group">
-            <div class="pred-label">เลขท้าย 3 ตัว</div>
+            <div class="pred-label">เลขท้าย 3 ตัว (แนะนำ 3 ชุด)</div>
             <div class="balls" id="lao-back3"></div>
           </div>
           <div class="pred-group">
-            <div class="pred-label">เลขท้าย 2 ตัว</div>
+            <div class="pred-label">เลขท้าย 2 ตัว (แนะนำ 3 ชุด)</div>
             <div class="balls" id="lao-back2"></div>
           </div>
         </section>
@@ -557,7 +553,6 @@
         }
         document.getElementById('lao-sub').textContent =
           `วิเคราะห์จากข้อมูลย้อนหลัง ${data.lao.total_draws} งวดล่าสุด`;
-        renderBalls('lao-front3', data.lao.predictions.front3, true);
         renderBalls('lao-back3', data.lao.predictions.back3, true);
         renderBalls('lao-back2', data.lao.predictions.back2, true);
 
