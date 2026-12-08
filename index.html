@@ -231,6 +231,37 @@
     }
     .source-link:hover { text-decoration: underline; }
 
+    /* Latest Draw Highlight */
+    .latest-hero {
+      background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(19,26,42,0.95));
+      border: 1px solid rgba(245,158,11,0.45);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .latest-hero.lao {
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(19,26,42,0.95));
+      border-color: rgba(56,189,248,0.45);
+    }
+    .latest-title { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .latest-main { font-size: 2.1rem; font-weight: 700; letter-spacing: 3px; color: var(--gold-light); font-family: monospace; }
+    .latest-hero.lao .latest-main { color: var(--cyan-light); }
+    .latest-sub-nums { display: flex; gap: 16px; flex-wrap: wrap; }
+    .latest-box {
+      background: rgba(15,23,42,0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-align: center;
+    }
+    .latest-box span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .latest-box strong { font-size: 1.15rem; font-family: monospace; color: var(--text); letter-spacing: 1px; }
+
     .disclaimer {
       text-align: center;
       color: var(--muted);
@@ -264,6 +295,8 @@
         </div>
         <div class="schedule-pill">🗓️ ออกรางวัลทุกวันที่ 1 และ 16 ของเดือน</div>
       </div>
+
+      <div id="thai-latest" class="latest-hero"></div>
 
       <div class="grid">
         <section class="card">
@@ -310,8 +343,10 @@
           <h1>🇱🇦 หวยลาวพัฒนา (สลากพัฒนา)</h1>
           <p id="lao-sub">กำลังโหลดข้อมูล...</p>
         </div>
-        <div class="schedule-pill">🗓️ ออกรางวัลทุกวัน จันทร์ / พุธ / ศุกร์</div>
+        <div class="schedule-pill">🗓️ ออกรางวัลทุกวัน</div>
       </div>
+
+      <div id="lao-latest" class="latest-hero lao"></div>
 
       <div class="grid">
         <section class="card">
@@ -393,7 +428,7 @@
         <section class="card">
           <h2>🧭 มหาทักษา &amp; หวยลาวเซียนดัง <span class="source-tag">สถิติเดินดี</span></h2>
           <p class="source-desc">
-            ใช้หลักทักษาไทยคัดเลขเด่นประจำวัน (หวยไทย) ควบคู่กับสถิติเลขออกบ่อยวันจันทร์-พุธ-ศุกร์ และตำราเลขนามสัตว์ (หวยลาว)
+            ใช้หลักทักษาไทยคัดเลขเด่นประจำวัน (หวยไทย) ควบคู่กับสถิติเลขออกบ่อยทุกวัน และตำราเลขนามสัตว์ (หวยลาว)
           </p>
           <div class="pred-group">
             <div class="pred-label">ชุดเลขเด่นเสริมลาว-ไทย</div>
@@ -474,6 +509,20 @@
 
         // Thai
         allThaiDraws = Array.isArray(thaiRaw) && thaiRaw.length ? thaiRaw : data.thai.recent;
+        if (allThaiDraws.length) {
+          const t0 = allThaiDraws[0];
+          document.getElementById('thai-latest').innerHTML = `
+            <div>
+              <div class="latest-title">🏆 ผลหวยไทยล่าสุด (งวดวันที่ ${t0.date})</div>
+              <div class="latest-main">${t0.first}</div>
+            </div>
+            <div class="latest-sub-nums">
+              <div class="latest-box"><span>หน้า 3 ตัว</span><strong>${(t0.last3f || []).join(', ')}</strong></div>
+              <div class="latest-box"><span>ท้าย 3 ตัว</span><strong>${(t0.last3b || []).join(', ')}</strong></div>
+              <div class="latest-box"><span>ท้าย 2 ตัว</span><strong>${t0.last2}</strong></div>
+            </div>
+          `;
+        }
         document.getElementById('thai-sub').textContent =
           `วิเคราะห์จากข้อมูลย้อนหลัง ${data.thai.total_draws} งวด (${data.thai.date_range})`;
         renderBalls('thai-front3', data.thai.predictions.front3);
@@ -492,6 +541,20 @@
 
         // Lao
         const allLao = Array.isArray(laoRaw) && laoRaw.length ? laoRaw : data.lao.recent;
+        if (allLao.length) {
+          const l0 = allLao[0];
+          document.getElementById('lao-latest').innerHTML = `
+            <div>
+              <div class="latest-title">🏆 ผลหวยลาวล่าสุด (งวดที่ #${l0.draw_index})</div>
+              <div class="latest-main">${l0.num4}</div>
+            </div>
+            <div class="latest-sub-nums">
+              <div class="latest-box"><span>หน้า 3 ตัว</span><strong>${l0.front3}</strong></div>
+              <div class="latest-box"><span>ท้าย 3 ตัว</span><strong>${l0.last3}</strong></div>
+              <div class="latest-box"><span>ท้าย 2 ตัว</span><strong>${l0.last2}</strong></div>
+            </div>
+          `;
+        }
         document.getElementById('lao-sub').textContent =
           `วิเคราะห์จากข้อมูลย้อนหลัง ${data.lao.total_draws} งวดล่าสุด`;
         renderBalls('lao-front3', data.lao.predictions.front3, true);
