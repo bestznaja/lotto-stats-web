@@ -371,7 +371,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>งวดที่</th><th>เลข 4 ตัว</th><th>หน้า 3 ตัว</th><th>ท้าย 3 ตัว</th><th>ท้าย 2 ตัว</th></tr>
+                <tr><th>งวดวันที่</th><th>เลข 4 ตัว</th><th>หน้า 3 ตัว</th><th>ท้าย 3 ตัว</th><th>ท้าย 2 ตัว</th></tr>
               </thead>
               <tbody id="lao-table"></tbody>
             </table>
@@ -545,7 +545,7 @@
           const l0 = allLao[0];
           document.getElementById('lao-latest').innerHTML = `
             <div>
-              <div class="latest-title">🏆 ผลหวยลาวล่าสุด (งวดที่ #${l0.draw_index})</div>
+              <div class="latest-title">🏆 ผลหวยลาวล่าสุด (${l0.date ? `งวดวันที่ ${l0.date}` : `งวดที่ #${l0.draw_index}`})</div>
               <div class="latest-main">${l0.num4}</div>
             </div>
             <div class="latest-sub-nums">
@@ -564,7 +564,7 @@
         document.getElementById('lao-count').textContent = allLao.length;
         document.getElementById('lao-table').innerHTML = allLao.map(d => `
           <tr>
-            <td>#${d.draw_index}</td>
+            <td>${d.date || `#${d.draw_index}`}</td>
             <td class="num-mono">${d.num4}</td>
             <td class="num-mono">${d.front3}</td>
             <td class="num-mono">${d.last3}</td>

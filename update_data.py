@@ -42,7 +42,7 @@ def fetch_thai_latest():
 
 
 def fetch_lao_draws():
-    """Fetch Lao lottery 4-digit draws from Sanook."""
+    """Fetch Lao lottery 4-digit draws with dates from Sanook."""
     req = urllib.request.Request(
         "https://www.sanook.com/news/laolotto/",
         headers={"User-Agent": "Mozilla/5.0"},
@@ -53,23 +53,28 @@ def fetch_lao_draws():
     except Exception:
         return []
 
-    matches = re.findall(r"(?<=>)\s*(\d{4})\s*(?=<)", html)
+    text = re.sub(r"<[^>]+>", " ", html)
+    text = re.sub(r"\s+", " ", text)
+    pattern = (
+        r"(\d{1,2}\s+(?:มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|"
+        r"กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s+25\d{2})"
+        r"\s+เลขท้าย 4 ตัว\s+(\d{4})"
+    )
+
     seen = set()
     draws = []
-    for val in matches:
-        if re.match(r"^(202\d|256\d|257\d|1200|0000)$", val):
-            continue
-        if val not in seen:
-            seen.add(val)
+    for date_str, val in re.findall(pattern, text):
+        key = (date_str, val)
+        if key not in seen:
+            seen.add(key)
             draws.append({
                 "draw_index": len(draws) + 1,
+                "date": date_str,
                 "num4": val,
                 "last3": val[1:4],
                 "front3": val[0:3],
                 "last2": val[2:4],
             })
-        if len(draws) >= 40:
-            break
     return draws
 
 
@@ -91,7 +96,14 @@ def main():
 
     new_lao = fetch_lao_draws()
     if new_lao:
-        lao_raw = new_lao
+        existing_dates = {x.get("date") for x in lao_raw if x.get("date")}
+        merged = list(new_lao)
+        for old in lao_raw:
+            if old.get("date") and old.get("date") not in {x["date"] for x in merged}:
+                merged.append(old)
+        for idx, item in enumerate(merged, 1):
+            item["draw_index"] = idx
+        lao_raw = merged[:60]
         with open("lao_raw.json", "w", encoding="utf-8") as f:
             json.dump(lao_raw, f, ensure_ascii=False, indent=2)
 
